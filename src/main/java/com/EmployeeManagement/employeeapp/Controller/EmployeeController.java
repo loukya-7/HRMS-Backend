@@ -51,7 +51,7 @@ public class EmployeeController {
             @RequestParam(defaultValue = "10") int size) {
 
         int safePage = Math.max(page, 0);
-        int safeSize = Math.min(Math.max(size, 1), 100);   // never more than 100 rows per request
+        int safeSize = Math.min(Math.max(size, 1), 100);   
 
         Pageable pageable = PageRequest.of(safePage, safeSize, Sort.by("id").ascending());
         return PageResponse.from(employeeService.getAll(department, pageable));
